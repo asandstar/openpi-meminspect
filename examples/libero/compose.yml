@@ -23,6 +23,9 @@ services:
       - MUJOCO_EGL_DEVICE_ID=0
       - NVIDIA_DRIVER_CAPABILITIES=all
       - PYOPENGL_PLATFORM=egl
+      - SINGLE_BDDL_FILE
+      - SINGLE_TASK_DESCRIPTION
+      - POLICY_PROMPT
     deploy:
       resources:
         reservations:
@@ -46,6 +49,12 @@ services:
       - SERVER_ARGS
       - OPENPI_DATA_HOME=/openpi_assets
       - IS_DOCKER=true
+      - CUDA_VISIBLE_DEVICES=0
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - XLA_PYTHON_CLIENT_PREALLOCATE=false
+    gpus: all
+    privileged: true
 
     # Comment out this block if not running on a machine with GPUs.
     deploy:
